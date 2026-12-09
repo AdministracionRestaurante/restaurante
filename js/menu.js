@@ -103,7 +103,6 @@ modal.addEventListener("click", (e) => {
 formCompra.addEventListener("submit", (e) => {
     e.preventDefault();
 
-
     if (!usuarioActual) {
         alert("Debes iniciar sesión para completar tu pedido.");
         modal.close();
@@ -137,8 +136,6 @@ formCompra.addEventListener("submit", (e) => {
         alert(`El monto ingresado (S/ ${montoIngresado.toFixed(2)}) es menor al total a pagar (S/ ${totalActual.toFixed(2)}).`);
         return;
     }
-
-    const vuelto = montoIngresado - totalActual;
 
     alert(`¡Compra Registrada Exitosamente!\n¡Muchas gracias por elegirnos!`);
 
