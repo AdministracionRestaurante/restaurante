@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../css/estilos.css" type="text/css">
+<link rel="stylesheet" href="../css/DetallesMenu.css" type="text/css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
@@ -16,13 +17,18 @@
             <img src="../img/logo.png" alt="Logo Rincón del sabor" class="logo-img">
             <b id="restaurante-name">Rincón del sabor</b>
         </div>
-        <nav class="main-nav">
+        <button id="btn-hamburguesa" class="btn-hamburguesa" aria-label="Abrir menú">☰</button>
+        <nav class="main-nav" id="main-nav">
             <a href="../index.html" class="nav-link">Inicio</a>
             <a href="nosotros.html" class="nav-link">Nosotros</a>
             <a href="eventos.html" class="nav-link">Eventos</a>
             <a href="menu.html" class="nav-link">Menú</a>
             <a href="reservas.html" class="nav-link">Reservar</a>
             <a href="#contacto" class="nav-link">Contacto</a>
+
+            <button id="btn-auth-nav" class="btn-nav-auth">Iniciar Sesión</button>
+            <span id="usuario-logueado" class="usuario-badge" style="display: none;"></span>
+            <button id="btn-cerrar-sesion" class="btn-nav-salir" style="display: none;">Salir</button>
         </nav>
 </header>
 
@@ -33,7 +39,6 @@
         <div class="frm-group">
             <input type="text" id="nombre" placeholder="Ingrese su nombre" class="input-group" required>
             <input type="tel" id="telefono" placeholder="Ingrese su teléfono sin espacios"  pattern="[0-9]{9}" class="input-group" required>
-            <input type="email" id="email" placeholder="Ingrese su correo electrónico" class="input-group" required>
             <button id="btnReservar" type="submit">Enviar</button>
         </div>
         </fieldset>
@@ -47,6 +52,56 @@
         Correo Electrónico: rincondelsabor@gmail.com
     </p>
 </footer>
+
+<dialog id="modal-login" class="modal-dialog">
+    <div class="modal-contenido">
+        <button type="button" class="btn-cerrar" id="cerrar-login">&times;</button>
+        <h2>Iniciar Sesión</h2>
+        <form id="form-login" class="form-modal">
+            <div class="grupo-input">
+                <label>Usuario:</label>
+                <input type="text" id="login-usuario" placeholder="Ingresa tu usuario" required>
+            </div>
+            <div class="grupo-input">
+                <label>Contraseña:</label>
+                <input type="password" id="login-pass" placeholder="Ingresa tu contraseña" required>
+            </div>
+            <button type="submit" class="btn-continuar">Ingresar</button>
+        </form>
+        <p class="modal-subtexto">
+            ¿No tienes cuenta? <a href="#" id="link-ir-registro" style="color: #ce5109; font-weight: bold;">Regístrate
+                aquí</a>
+        </p>
+    </div>
+</dialog>
+
+
+<dialog id="modal-registro" class="modal-dialog">
+    <div class="modal-contenido">
+        <button type="button" class="btn-cerrar" id="cerrar-registro">&times;</button>
+        <h2>Crear Cuenta</h2>
+        <form id="form-registro" class="form-modal">
+            <div class="grupo-input">
+                <label>Nombre de usuario:</label>
+                <input type="text" id="reg-usuario" placeholder="Ej. juanperez" required>
+            </div>
+            <div class="grupo-input">
+                <label>Correo electrónico:</label>
+                <input type="email" id="reg-correo" placeholder="correo@ejemplo.com" required>
+            </div>
+            <div class="grupo-input">
+                <label>Contraseña:</label>
+                <input type="password" id="reg-pass" placeholder="Crea una contraseña" required>
+            </div>
+            <button type="submit" class="btn-continuar">Registrarse</button>
+        </form>
+        <p class="modal-subtexto">
+            ¿Ya tienes cuenta? <a href="#" id="link-ir-login" style="color: #ce5109; font-weight: bold;">Inicia
+                sesión</a>
+        </p>
+    </div>
+</dialog>
+<script src="../js/autenticacion.js"></script>
 <script src="../js/reservas.js"></script>
 </body>
 </html>

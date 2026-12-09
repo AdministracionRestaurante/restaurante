@@ -1,4 +1,6 @@
 let carrito = [];
+let totalActual = 0;
+
 const modal = document.getElementById("modal-carrito");
 const btnCerrar = document.getElementById("btn-cerrar-modal");
 const btnCarrito = document.getElementById("btn-carrito");
@@ -6,8 +8,8 @@ const reporteCarrito = document.getElementById("reporte-carrito");
 const totalPagarTxt = document.getElementById("total-pagar");
 const formCompra = document.getElementById("form-compra");
 const inputDireccion = document.getElementById("direccion-cliente");
-const inputCliente = document.getElementById("nombre-cliente");
 const inputTelefono = document.getElementById("telefono-cliente");
+const inputMontoPago = document.getElementById("monto-pago");
 const btnAgregar = document.querySelectorAll(".btn-agregar");
 
 function agregarProducto(nombre, precio) {
@@ -17,9 +19,22 @@ function agregarProducto(nombre, precio) {
     alert(`¡Se agregó ${nombre} al carrito con éxito!`);
 }
 
+function restarProducto(nombre) {
+    const index = carrito.findIndex(i => i.nombre === nombre);
+    if (index !== -1) {
+        if (carrito[index].cantidad > 1) carrito[index].cantidad -= 1;
+        
+        else carrito.splice(index, 1);
+        
+        mostrarReporte();
+    }
+}
+
 function mostrarReporte() {
     reporteCarrito.innerHTML = "";
-    if (carrito.length === 0) reporteCarrito.innerHTML = "<p style='text-align:center;'>El carrito está vacío actualmente.</p>";
+    if (carrito.length === 0) {
+        reporteCarrito.innerHTML = "<p style='text-align:center;'>El carrito está vacío actualmente.</p>";
+    }
 
     let sumaTotal = 0;
 
@@ -31,15 +46,24 @@ function mostrarReporte() {
         divItem.className = "item-reporte";
         divItem.innerHTML = `
             <span>${i.nombre} x ${i.cantidad}</span>
-            <span>S/ ${subtotal.toFixed(2)}</span>
+            <div>
+                <span>S/ ${subtotal.toFixed(2)}</span>
+                <button type="button" class="btn-eliminar-item" data-name="${i.nombre}" title="Quitar uno">-</button>
+            </div>
         `;
         reporteCarrito.appendChild(divItem);
     });
 
+    totalActual = sumaTotal;
     totalPagarTxt.textContent = `Total a pagar: S/ ${sumaTotal.toFixed(2)}`;
-    
-}
 
+    document.querySelectorAll(".btn-eliminar-item").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            const nombreProd = e.target.getAttribute("data-name");
+            restarProducto(nombreProd);
+        });
+    });
+}
 
 btnCarrito.addEventListener("click", () => {
     mostrarReporte();
@@ -50,9 +74,7 @@ btnCarrito.addEventListener("click", () => {
     modal.showModal();
 });
 
-btnCerrar.addEventListener("click", () => {
-    modal.close();
-});
+btnCerrar.addEventListener("click", () => modal.close());
 
 btnAgregar.forEach(btn => {
     btn.addEventListener("click", (e) => {
@@ -64,51 +86,65 @@ btnAgregar.forEach(btn => {
 
 document.querySelectorAll('input[name="tipo-entrega"]').forEach(i => {
     i.addEventListener('change', (e) => {
-        if (e.target.value.trim().toLowerCase() === "recojo"){
+        if (e.target.value.trim().toLowerCase() === "recojo") {
             inputDireccion.required = false;
             inputDireccion.style.display = "none";
-        }
-            
-        else{
+        } else {
             inputDireccion.required = true;
             inputDireccion.style.display = "block";
-        } 
-        
+        }
     });
 });
 
-modal.addEventListener("click", (e)=>{
-    if(e.target === modal) modal.close()
-})
-
+modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.close();
+});
 
 formCompra.addEventListener("submit", (e) => {
     e.preventDefault();
+
+
+    if (!usuarioActual) {
+        alert("Debes iniciar sesión para completar tu pedido.");
+        modal.close();
+        modalLogin.showModal(); 
+        return;
+    }
+
+    
     if (carrito.length === 0) {
         alert("Tu carrito está vacío.");
         return;
     }
 
-    if(inputCliente.value.trim() === "" || inputTelefono.value.trim() === ""){
-        alert("Debe completar los campos");
-        return;
-    }
-    
-    if(!/^9[0-9]{8}$/.test(inputTelefono.value.trim())){
-        alert("Debe ingresar un número válido");
+    if (inputTelefono.value.trim() === "") {
+        alert("Debe completar los campos.");
         return;
     }
 
+    if (!/^9[0-9]{8}$/.test(inputTelefono.value.trim())) {
+        alert("Debe ingresar un número válido.");
+        return;
+    }
+
+    const montoIngresado = parseFloat(inputMontoPago.value);
+    if (isNaN(montoIngresado) || montoIngresado <= 0) {
+        alert("Por favor, ingresa un monto de pago válido.");
+        return;
+    }
+
+    if (montoIngresado < totalActual) {
+        alert(`El monto ingresado (S/ ${montoIngresado.toFixed(2)}) es menor al total a pagar (S/ ${totalActual.toFixed(2)}).`);
+        return;
+    }
+
+    const vuelto = montoIngresado - totalActual;
 
     alert(`¡Compra Registrada Exitosamente!\n¡Muchas gracias por elegirnos!`);
 
     modal.close();
-
-    
-
     carrito = [];
+    totalActual = 0;
     formCompra.reset();
     inputDireccion.style.display = "block";
 });
-
-console.log(carrito);

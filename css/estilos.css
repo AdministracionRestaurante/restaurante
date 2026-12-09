@@ -17,16 +17,15 @@
     text-align: center;
 }
 
-
 .feature-card2 button {
-    width: 100%;             
-    padding: 15px 0;         
-    margin-top: auto;        
-    border: none;            
-    background-color: #8f3704; 
-    color: #f5f0f0;          
-    font-weight: bold;      
-    text-align: center;      
+    width: 100%;
+    padding: 15px 0;
+    margin-top: auto;
+    border: none;
+    background-color: #8f3704;
+    color: #f5f0f0;
+    font-weight: bold;
+    text-align: center;
     cursor: pointer;
     font-size: 16px;
     transition: background-color 0.6s ease;
@@ -36,15 +35,11 @@
     background-color: #ce5109;
 }
 
-
-
-
-
-
 @keyframes revelar {
     0% {
         opacity: 0;
     }
+
     100% {
         opacity: 1;
     }
@@ -59,6 +54,7 @@ body {
     background-position: center;
     background-repeat: no-repeat;
 }
+
 
 .main-header {
     background-color: #1a1a1a;
@@ -111,6 +107,18 @@ body {
     border-bottom-color: #d4af37;
 }
 
+.btn-hamburguesa {
+    display: none;
+    background: none;
+    border: 2px solid #d4af37;
+    color: #d4af37;
+    font-size: 24px;
+    padding: 2px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
 .main-banner {
     text-align: center;
     color: #d4c111;
@@ -156,6 +164,7 @@ body {
     color: #1a1a1a;
 }
 
+
 .features-section {
     background-color: #121212;
     padding: 60px;
@@ -196,7 +205,6 @@ body {
 }
 
 .card-img {
-    
     width: 100%;
     height: 200px;
     object-fit: cover;
@@ -221,6 +229,7 @@ body {
     text-align: center;
 }
 
+
 .main-footer {
     background-color: #0d0d0d;
     color: #f7f0f0;
@@ -237,6 +246,7 @@ body {
     color: #f3eeee;
 }
 
+
 .main-pg {
     width: 90%;
     max-width: 1100px;
@@ -244,8 +254,6 @@ body {
     text-align: center;
     flex: 1;
 }
-
-
 
 #nosotros {
     color: #d4af37;
@@ -262,14 +270,18 @@ body {
     line-height: 1.6;
 }
 
+
+
 .menu-cont {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
     width: 100%;
     max-width: 1200px;
-    margin: 15px auto; 
+    margin: 15px auto;
 }
+
+
 
 .frm-cont {
     margin-top: 10%;
@@ -334,23 +346,24 @@ fieldset {
     }
 }
 
+
 @media (max-width: 760px) {
     .menu-cont {
         grid-template-columns: 1fr;
     }
 }
 
+
 @media (max-width: 600px) {
+
     .main-header {
-        flex-direction: column;
-        align-items: center;
-        padding: 12px;
-        gap: 12px;
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
     }
 
     .logo-area {
-        justify-content: center;
-        width: 100%;
+        width: auto;
     }
 
     .logo-img {
@@ -362,10 +375,24 @@ fieldset {
         font-size: 20px;
     }
 
+    
+    .btn-hamburguesa {
+        display: block;
+    }
+
+    
     .main-nav {
+        display: none;
+        flex-direction: column;
         width: 100%;
-        justify-content: center;
-        gap: 4px;
+        background-color: #1a1a1a;
+        padding-top: 10px;
+        border-top: 1px solid #333;
+    }
+
+
+    .main-nav.activo {
+        display: flex;
     }
 
     .nav-link {
@@ -381,7 +408,8 @@ fieldset {
         font-size: clamp(30px, 9vw, 42px);
     }
 
-    #btnReserva, #btnMenu {
+    #btnReserva,
+    #btnMenu {
         display: block;
         width: min(280px, 100%);
         margin: 10px auto;
@@ -456,4 +484,43 @@ fieldset {
         line-height: 1.6;
     }
 }
+
+.btn-nav-auth, .btn-nav-salir {
+    background-color: #d4af37;
+    color: #141313;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-nav-salir {
+    background-color: #8f3704;
+    color: #ffffff;
+}
+
+.usuario-badge {
+    color: #d4af37;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 5px 10px;
+}
+
+.btn-eliminar-item {
+    background-color: #cc0000;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-eliminar-item:hover {
+    background-color: #990000;
+}
+
 
