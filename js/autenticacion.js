@@ -20,12 +20,12 @@ if (btnHamburguesa) {
 function actualizarUIAuth() {
     if (usuarioActual) {
         btnAuthNav.style.display = "none";
-        spanUsuario.style.display = "inline-block";
+        spanUsuario.style.display = "block";
         spanUsuario.textContent = `👤 ${usuarioActual.usuario}`;
-        btnCerrarSesion.style.display = "inline-block";
+        btnCerrarSesion.style.display = "block";
     }
     else {
-        btnAuthNav.style.display = "inline-block";
+        btnAuthNav.style.display = "block";
         spanUsuario.style.display = "none";
         btnCerrarSesion.style.display = "none";
     }
